@@ -1,0 +1,15 @@
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+const msg = await client.messages.create({
+  model: "claude-sonnet-5-5",
+  max_tokens: 2048,
+  messages: [{
+    role: "user",
+    content: "Hello, Claude",
+  }],
+});
+
+const block = msg.content[0];
+console.log("Claude's Reply:", block.type === "text" ? block.text : block);
